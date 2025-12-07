@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello World科创社 | 代码与梦想的起点</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 基础样式与马卡龙色系变量 */
+        :root {
+            --macaron-pink: #ffb6c1;
+            --macaron-blue: #87cefa;
+            --macaron-mint: #98fb98;
+            --macaron-lavender: #dda0dd;
+            --macaron-yellow: #fffacd;
+            --macaron-peach: #ffdab9;
+            --text-dark: #5a5a5a;
+            --soft-white: #fff9fb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--macaron-pink), var(--macaron-blue), var(--macaron-mint));
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 甜美导航栏 */
+        .cute-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2rem;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-bottom: 3px dotted var(--macaron-lavender);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--text-dark);
+        }
+
+        .logo-icon {
+            margin-right: 12px;
+            font-size: 2.2rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.8rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            transition: all 0.4s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.7);
+            border: 2px solid transparent;
+        }
+
+        .nav-links a:hover {
+            background-color: var(--macaron-peach);
+            transform: translateY(-5px);
+            border-color: var(--macaron-lavender);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-links a i {
+            font-size: 1.2rem;
+        }
+
+        /* 主内容区域 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            margin-bottom: 4rem;
+            padding: 2.5rem;
+            background-color: var(--soft-white);
+            border-radius: 30px;
+            border: 2px dashed var(--macaron-lavender);
+            box-shadow: 12px 12px 0 rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        section::before {
+            content: "";
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            right: -15px;
+            bottom: -15px;
+            z-index: -1;
+            background: linear-gradient(45deg, var(--macaron-pink), var(--macaron-blue), var(--macaron-mint));
+            border-radius: 35px;
+            opacity: 0.15;
+        }
+
+        h1, h2, h3 {
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            font-size: 2.4rem;
+            border-bottom: 3px dotted var(--macaron-lavender);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        h3 {
+            font-size: 1.6rem;
+            color: var(--macaron-lavender);
+        }
+
+        /* 英雄区域 */
+        .hero {
+            text-align: center;
+            padding: 6rem 2rem;
+            position: relative;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="%23ffb6c1" opacity="0.3"/></svg>') repeat;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            animation: fadeInDown 1s ease;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e, #ffb6c1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.6rem;
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+            animation: fadeInUp 1s ease 0.3s both;
+            color: #5a5a5a;
+        }
+
+        /* 部门展示网格 */
+        .departments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .department-card {
+            background: white;
+            border: 2px solid var(--macaron-lavender);
+            border-radius: 25px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .department-card:hover {
+            transform: translateY(-12px) rotate(2deg);
+            box-shadow: 8px 8px 0 var(--macaron-lavender);
+        }
+
+        .department-icon {
+            font-size: 3.2rem;
+            margin-bottom: 1.2rem;
+            display: block;
+        }
+
+        /* 成员介绍 */
+        .members-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1.8rem;
+            margin-top: 2rem;
+        }
+
+        .member-card {
+            background: white;
+            border: 2px solid var(--macaron-lavender);
+            border-radius: 25px;
+            padding: 1.8rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .member-card:hover {
+            transform: rotate(3deg) scale(1.05);
+            box-shadow: 6px 6px 0 var(--macaron-lavender);
+        }
+
+        .member-avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            margin: 0 auto 1.2rem;
+            background: linear-gradient(45deg, var(--macaron-pink), var(--macaron-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            border: 3px solid var(--macaron-lavender);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 成就时间线 */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 2rem auto 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+            background: var(--macaron-lavender);
+            transform: translateX(-50%);
+            border-radius: 10px;
+        }
+
+        .timeline-item {
+            padding: 1.8rem;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            padding-right: 3.5rem;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            padding-left: 3.5rem;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 1.8rem;
+            border-radius: 20px;
+            border: 2px solid var(--macaron-lavender);
+            box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        /* 活动展示 */
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2.2rem;
+            margin-top: 2rem;
+        }
+
+        .activity-card {
+            background: white;
+            border: 2px solid var(--macaron-lavender);
+            border-radius: 25px;
+            padding: 1.8rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .activity-card:hover {
+            transform: scale(1.05);
+            box-shadow: 8px 8px 0 var(--macaron-yellow);
+        }
+
+        .activity-image {
+            height: 200px;
+            background: linear-gradient(45deg, var(--macaron-pink), var(--macaron-blue));
+            border-radius: 20px;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            border: 2px solid var(--macaron-lavender);
+        }
+
+        /* 联系表单 */
+        .contact-form {
+            max-width: 600px;
+            margin: 2rem auto 0;
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border: 2px solid var(--macaron-lavender);
+            border-radius: 20px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--macaron-pink);
+            box-shadow: 0 0 0 4px rgba(255, 182, 193, 0.3);
+        }
+
+        /* 按钮样式 */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.2rem;
+            background: var(--macaron-mint);
+            color: var(--text-dark);
+            border: 2px solid var(--macaron-lavender);
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 6px 6px 0 var(--macaron-lavender);
+        }
+
+        .btn-primary {
+            background: var(--macaron-lavender);
+            color: white;
+        }
+
+        /* 浮动装饰元素 */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-element {
+            position: absolute;
+            opacity: 0.6;
+            animation: float 8s ease-in-out infinite;
+            font-size: 2rem;
+        }
+
+        /* 动画定义 */
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+            33% { transform: translateY(-30px) rotate(5deg) scale(1.1); }
+            66% { transform: translateY(15px) rotate(-5deg) scale(0.9); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .cute-nav {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                margin-top: 1.2rem;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero h1 {
+                font-size: 3.2rem;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 80px;
+                padding-right: 0;
+            }
+
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 甜美导航栏 -->
+    <header class="cute-nav">
+        <div class="logo">
+            <span class="logo-icon"> </span>
+            <span>Hello World科创社</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#about"><i class="fas fa-home"></i> 社团介绍</a></li>
+            <li><a href="#departments"><i class="fas fa-users"></i> 部门组成</a></li>
+            <li><a href="#members"><i class="fas fa-star"></i> 成员介绍</a></li>
+            <li><a href="#achievements"><i class="fas fa-trophy"></i> 社团成就</a></li>
+            <li><a href="#activities"><i class="fas fa-calendar-alt"></i> 社团活动</a></li>
+            <li><a href="#join"><i class="fas fa-heart"></i> 加入我们</a></li>
+            <li><a href="#contact"><i class="fas fa-envelope"></i> 联系我们</a></li>
+        </ul>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section class="hero">
+        <h1>Hello World科创社</h1>
+        <p>代码与梦想的起点，创造未来的工程师摇篮</p>
+        <a href="#join" class="btn btn-primary">立即加入 <i class="fas fa-arrow-right"></i></a>
+    </section>
+
+    <div class="container">
+        <!-- 社团介绍 -->
+        <section id="about">
+            <h2>社团介绍</h2>
+            <p>Hello World科创社是一个融合技术创新的独特社团。我们致力于在严谨的科技领域中注入温暖与创意，让编程不再是冷冰冰的代码，而是充满想象力的艺术创作。</p>
+            <p>成立于2020年，我们已聚集了超过200名对技术充满热情的成员。无论是后端开发、前端设计、人工智能还是运营管理，我们相信技术有严谨的结构，又有缤纷的色彩。</p>
+            <div class="departments-grid">
+                <div class="department-card">
+                    <span class="department-icon">(*´I`*)</span>
+                    <h3>后端部</h3>
+                    <p>构建稳健的服务器架构与数据库设计，确保应用高效运行</p>
+                </div>
+                <div class="department-card">
+                    <span class="department-icon">(๑´∀`๑)</span>
+                    <h3>Web部</h3>
+                    <p>创造美观、交互丰富的网页应用，注重用户体验与界面设计</p>
+                </div>
+                <div class="department-card">
+                    <span class="department-icon"> (*^▽^*) </span>
+                    <h3>运营部</h3>
+                    <p>管理社团项目、组织活动与对外宣传，让更多人了解科创魅力</p>
+                </div>
+                <div class="department-card">
+                    <span class="department-icon">₍˄·͈༝·͈˄*₎◞ ̑̑</span>
+                    <h3>人工智能部</h3>
+                    <p>探索机器学习、深度学习前沿技术，开发智能应用与算法</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 成员介绍 -->
+        <section id="members">
+            <h2>核心成员</h2>
+            <div class="members-container">
+                <div class="member-card">
+                    <div class="member-avatar"> </div>
+                    <h3>KongHou</h3>
+                    <p>社长</p>
+                    <p>全栈开发工程师，热爱将复杂技术转化为简单美好的用户体验</p>
+                </div>
+                <div class="member-card">
+                    <div class="member-avatar"> </div>
+                    <h3>abyth</h3>
+                    <p>后端部部长</p>
+                    <p>专注于高并发系统架构，相信优雅的代码能改变世界</p>
+                </div>
+                <div class="member-card">
+                    <div class="member-avatar"> </div>
+                    <h3>平萍</h3>
+                    <p>Web部部长</p>
+                    <p>UI/UX设计师，致力于创造既美观又实用的数字产品</p>
+                </div>
+                <div class="member-card">
+                    <div class="member-avatar"> </div>
+                    <h3>03作者</h3>
+                    <p>AI部部长</p>
+                    <p>机器学习专家，研究自然语言处理与计算机视觉应用</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 社团成就 -->
+        <section id="achievements">
+            <h2>社团成就</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>2023年</h3>
+                        <p>全国大学生程序设计大赛金奖</p>
+                        <p>我们的后端团队设计的高效算法在处理大规模数据时表现出色</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>2024年</h3>
+                        <p>AI创新应用挑战赛冠军</p>
+                        <p>人工智能部开发的智能学习助手获得了评委一致好评</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>2024年</h3>
+                        <p>最佳网页设计奖</p>
+                        <p>Web部创作的交互式数据可视化项目荣获最佳用户体验奖</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>2025年</h3>
+                        <p>开源贡献奖</p>
+                        <p>我们开源的UI组件库在GitHub上获得超过5,000星标</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 社团活动 -->
+        <section id="activities">
+            <h2>社团活动</h2>
+            <div class="activities-grid">
+                <div class="activity-card">
+                    <div class="activity-image"> </div>
+                    <h3>每周技术研讨会</h3>
+                    <p>每周末我们聚在一起，分享最新技术趋势，解决编程难题，互相学习进步。</p>
+                    <p><strong>时间：</strong>每周六 14:00-16:00</p>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-image"> </div>
+                    <h3>AI项目实战营</h3>
+                    <p>从零开始构建机器学习模型，实战项目包括图像识别、自然语言处理等。</p>
+                    <p><strong>近期主题：</strong>使用TensorFlow.js在浏览器中运行AI模型</p>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-image"> </div>
+                    <h3>Hello World黑客松</h3>
+                    <p>每年举办的48小时编程马拉松，主题围绕"用技术创造温暖"，鼓励跨部门合作。</p>
+                    <p><strong>下一届：</strong>2025年12月</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 加入我们 -->
+        <section id="join">
+            <h2>加入我们</h2>
+            <p>无论你是技术大神还是刚入门的小白，只要对科创充满热情，都欢迎加入Hello World科创社！</p>
+            <p>我们提供：</p>
+            <ul>
+                <li> 系统的技术培训与指导</li>
+                <li> 丰富的项目实践机会</li>
+                <li> 温馨友好的社团氛围</li>
+                <li> 与行业专家交流的机会</li>
+            </ul>
+            <div class="contact-form">
+                <div class="form-group">
+                    <label for="name">姓名</label>
+                    <input type="text" id="name" placeholder="请输入您的姓名">
+                </div>
+                <div class="form-group">
+                    <label for="email">邮箱</label>
+                    <input type="email" id="email" placeholder="请输入您的邮箱">
+                </div>
+                <div class="form-group">
+                    <label for="interest">感兴趣部门</label>
+                    <select id="interest">
+                        <option value="">请选择部门</option>
+                        <option value="backend">后端部</option>
+                        <option value="web">Web部</option>
+                        <option value="ai">人工智能部</option>
+                        <option value="operations">运营部</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">个人介绍</label>
+                    <textarea id="message" rows="4" placeholder="请简单介绍一下你自己和对技术的兴趣"></textarea>
+                </div>
+                <button class="btn btn-primary" id="submit-btn">提交申请 <i class="fas fa-paper-plane"></i></button>
+            </div>
+        </section>
+
+        <!-- 联系我们 -->
+        <section id="contact">
+            <h2>联系我们</h2>
+            <div class="contact-info">
+                <p><strong>活动地点：</strong>杭州电子科技大学 4教301室（每周三18:00-20:00开放）</p>
+                <p><strong>社团邮箱：</strong> <a href="mailto:hello-world@example.com">hello-world@example.com</a></p>
+                <p><strong>GitHub：</strong> <a href="https://github.com/hello-world-club">Hello-World-Club</a></p>
+                <p><strong>微信公众号：</strong> HelloWorld科创社</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- 浮动背景元素 -->
+    <div class="floating-elements">
+        <div class="floating-element" style="top:10%; left:5%;">⭐</div>
+        <div class="floating-element" style="top:20%; right:8%;">✨</div>
+        <div class="floating-element" style="top:50%; left:7%;">🌸</div>
+        <div class="floating-element" style="top:70%; right:10%;">✨</div>
+        <div class="floating-element" style="top:40%; right:5%;">💖</div>
+        <div class="floating-element" style="top:80%; left:15%;">🌼</div>
+        <div class="floating-element" style="top:30%; left:20%;">📱</div>
+    </div>
+
+    <script>
+        // 简单的表单提交交互
+        document.getElementById('submit-btn').addEventListener('click', function() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const interest = document.getElementById('interest').value;
+            
+            if(name && email && interest) {
+                alert(`感谢 ${name} 提交申请！我们已经收到您对${getDepartmentName(interest)}的兴趣，将会在3个工作日内通过邮箱 ${email} 联系您。`);
+                // 在实际应用中，这里可以添加AJAX请求将数据发送到服务器
+                
+                // 清空表单
+                document.getElementById('name').value = '';
+                document.getElementById('email').value = '';
+                document.getElementById('interest').value = '';
+                document.getElementById('message').value = '';
+            } else {
+                alert('请填写所有必填字段！');
+            }
+        });
+
+        function getDepartmentName(value) {
+            const departments = {
+                'backend': '后端部',
+                'web': 'Web部',
+                'ai': '人工智能部',
+                'operations': '运营部'
+            };
+            return departments[value] || '该部门';
+        }
+
+        // 导航平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 卡片悬停效果增强
+        document.querySelectorAll('.department-card, .member-card, .activity-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transition = 'all 0.4s ease';
+            });
+        });
+
+        // 添加页面加载动画
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+            });
+            
+            setTimeout(() => {
+                sections.forEach((section, index) => {
+                    setTimeout(() => {
+                        section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                        section.style.opacity = '1';
+                        section.style.transform = 'translateY(0)';
+                    }, index * 200);
+                });
+            }, 500);
+        });
+    </script>
+</body>
+</html>
